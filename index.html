@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 5h20a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-7 6v-6H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z' fill='%2329a9d6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra superior -->
+  <header id="topbar">
+    <div class="bar-inner">
+      <a href="#/home" class="logo" aria-label="Talk — início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-7 6v-6H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/><circle cx="10" cy="14" r="2"/><circle cx="16" cy="14" r="2"/><circle cx="22" cy="14" r="2"/></svg>
+        <span>talk</span>
+      </a>
+      <form id="search-form" class="search" role="search">
+        <input id="search-input" type="search" placeholder="Buscar" autocomplete="off">
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg>
+        </button>
+      </form>
+      <nav id="nav" class="nav"></nav>
+      <div id="account" class="account"></div>
+    </div>
+  </header>
+
+  <!-- Entrada / cadastro -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-card">
+      <div class="auth-hero">
+        <h1>Bem-vindo ao <b>talk</b>.</h1>
+        <p>Conte o que está acontecendo, em 140 caracteres. Siga quem te interessa e acompanhe a conversa em tempo real.</p>
+      </div>
+      <div class="auth-forms">
+        <form id="login-form">
+          <h2>Entrar</h2>
+          <label>Usuário
+            <select id="login-user"></select>
+          </label>
+          <button class="btn primary" type="submit">Entrar</button>
+        </form>
+        <div class="or">ou</div>
+        <form id="signup-form">
+          <h2>Criar conta</h2>
+          <label>Nome <input id="su-name" maxlength="30" required placeholder="Seu nome"></label>
+          <label>Usuário <input id="su-handle" maxlength="15" required pattern="[A-Za-z0-9_]{2,15}" placeholder="sem espaços, ex.: fmiraldi"></label>
+          <label>Bio <input id="su-bio" maxlength="160" placeholder="Fale um pouco sobre você"></label>
+          <label>Local <input id="su-loc" maxlength="30" placeholder="Rio de Janeiro"></label>
+          <p id="su-error" class="error"></p>
+          <button class="btn" type="submit">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplicação -->
+  <div id="app" class="shell hidden">
+    <main id="main" class="main"></main>
+    <aside id="side" class="side"></aside>
+  </div>
+
+  <footer class="foot hidden" id="foot">
+    © 2026 Talk · Sobre · Ajuda · Termos · Privacidade · <a href="#" id="reset-link">Restaurar dados de exemplo</a>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
